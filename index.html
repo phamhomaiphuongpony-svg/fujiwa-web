@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fujiwa Việt Nam - Nước Uống I-on Kiềm Cao Cấp</title>
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth; /* Cuộn trang mượt mà */
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- HEADER NAVIGATION --- */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 86, 179, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0056b3;
+            text-transform: uppercase;
+        }
+        .logo span { color: #4da6ff; }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        .nav-links a {
+            font-weight: 600;
+            color: #555;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: #0056b3; }
+
+        /* --- HERO BANNER --- */
+        .hero {
+            background: linear-gradient(135deg, #0056b3 0%, #003d82 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 15px; font-weight: 700; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 25px; }
+        .btn-hero {
+            background-color: #ff4d4f;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.2s;
+            display: inline-block;
+        }
+        .btn-hero:hover { background-color: #e03e40; transform: scale(1.05); }
+
+        /* --- SECTION GENERAL STYLES --- */
+        section { padding: 70px 20px; }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #0056b3;
+            margin-bottom: 40px;
+            position: relative;
+            font-weight: 700;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #ff4d4f;
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* --- ABOUT SECTION (GIỚI THIỆU) --- */
+        #about { background-color: #ffffff; }
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        .about-text { flex: 1; }
+        .about-text h3 { font-size: 1.5rem; color: #333; margin-bottom: 15px; }
+        .about-text p { margin-bottom: 15px; color: #666; text-align: justify; }
+        .about-image {
+            flex: 1;
+            height: 300px;
+            background: url('https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=600') center/cover no-repeat;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        /* --- PRODUCT SECTION (SẢN PHẨM) --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        .product-card {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e1e8f5;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 86, 179, 0.12);
+            border-color: #0056b3;
+        }
+        .image-container {
+            width: 100%;
+            height: 220px;
+            background-color: #ffffff;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .product-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .product-details {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .product-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            height: 44px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        .product-price {
+            font-size: 18px;
+            color: #ff4d4f;
+            font-weight: 700;
+            margin-bottom: 15px;
+            margin-top: auto;
+        }
+        .btn-add-to-cart {
+            background-color: #ff4d4f;
+            color: #ffffff;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-add-to-cart:hover { background-color: #e03e40; }
+
+        /* --- CONTACT SECTION (LIÊN HỆ) --- */
+        #contact { background-color: #ffffff; }
+        .contact-wrapper {
+            display: flex;
+            gap: 40px;
+        }
+        .contact-info { flex: 1; }
+        .contact-info h3 { font-size: 1.4rem; margin-bottom: 20px; color: #0056b3; }
+        .info-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+        .info-item strong { color: #333; display: block; }
+        .info-item p { color: #666; }
+        
+        .contact-form {
+            flex: 1;
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e1e8f5;
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #0056b3;
+            outline: none;
+        }
+        .btn-submit {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.2s;
+        }
+        .btn-submit:hover { background-color: #004085; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #002654;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            border-top: 3px solid #ff4d4f;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-content, .contact-wrapper { flex-direction: column; }
+            .about-image { height: 250px; }
+        }
+        @media (max-width: 600px) {
+            .product-grid { grid-template-columns: repeat(1, 1fr); }
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; } /* Ẩn menu chữ trên mobile để gọn gàng */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">Fujiwa<span>.vn</span></a>
+            <ul class="nav-links">
+                <li><a href="#">Trang chủ</a></li>
+                <li><a href="#about">Giới thiệu</a></li>
+                <li><a href="#products">Sản phẩm</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Công Nghệ Nhật Bản Vì Sức Khỏe</h1>
+        <p>Mang nguồn nước ion kiềm chất lượng chuẩn quốc tế đến mọi gia đình Việt</p>
+        <a href="#products" class="btn-hero">Mua sản phẩm ngay</a>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Về Fujiwa Việt Nam</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Sứ mệnh mang lại nguồn nước tốt lành</h3>
+                    <p>Fujiwa Việt Nam tự hào là đơn vị tiên phong ứng dụng 100% công nghệ độc quyền tiên tiến từ Nhật Bản để sản xuất ra các dòng nước uống I-on kiềm, nước giàu Hydrogen và các sản phẩm chăm sóc sức khỏe chất lượng tốt nhất.</p>
+                    <p>Nhà máy đạt chuẩn quốc tế, kiểm soát nghiêm ngặt từ khâu khai thác nước ngầm cho đến đóng chai thành phẩm, bảo toàn đầy đủ các cụm vi phân tử nước tốt cho hệ tiêu hóa và tăng cường đề kháng.</p>
+                </div>
+                <div class="about-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" style="background-color: #f1f5f9;">
+        <div class="container">
+            <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+            <div class="product-grid">
+
+                <article class="product-card">
+                    <div class="image-container">
+                        <img class="product-img" src="https://images.unsplash.com/photo-1608248597481-496100c80836?w=400" alt="Nước I-on Kiềm">
+                    </div>
+                    <div class="product-details">
+                        <h2 class="product-title">Nước Uống I-ON Kiềm Cao Cấp Fujiwa - Thùng 24 Chai 300ml</h2>
+                        <div class="product-price">132.000 đ</div>
+                        <button class="btn-add-to-cart">Thêm vào giỏ</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="image-container">
+                        <img class="product-img" src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400" alt="Nước Hydrogen">
+                    </div>
+                    <div class="product-details">
+                        <h2 class="product-title">Nước Uống Fujiwa Giàu Hydrogen Cao Cấp - Hộp 12 Túi</h2>
+                        <div class="product-price">468.000 đ</div>
+                        <button class="btn-add-to-cart">Thêm vào giỏ</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="image-container">
+                        <img class="product-img" src="https://images.unsplash.com/photo-1559612489-7f4131883724?w=400" alt="Nước muối súc miệng">
+                    </div>
+                    <div class="product-details">
+                        <h2 class="product-title">Nước Muối Súc Miệng I-ON Fujisalt - Thùng 12 Chai</h2>
+                        <div class="product-price">300.000 đ</div>
+                        <button class="btn-add-to-cart">Thêm vào giỏ</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="image-container">
+                        <img class="product-img" src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400" alt="Collagen">
+                    </div>
+                    <div class="product-details">
+                        <h2 class="product-title">Nước Uống Đẹp Da Fujiwa Collagen - Hộp 10 Chai</h2>
+                        <div class="product-price">790.000 đ</div>
+                        <button class="btn-add-to-cart">Thêm vào giỏ</button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Liên Hệ Với Chúng Tôi</h2>
+            <div class="contact-wrapper">
+                
+                <div class="contact-info">
+                    <h3>CÔNG TY TNHH FUJIWA VIỆT NAM</h3>
+                    <div class="info-item">
+                        <div>
+                            <strong>📍 Văn phòng & Nhà máy:</strong>
+                            <p>Số 286 Hồ Văn Tắng, Xã Tân Thạnh Đông, Huyện Củ Chi, TP. Hồ Chí Minh.</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div>
+                            <strong>📞 Hotline hỗ trợ:</strong>
+                            <p>1900 6759 - (028) 7300 6759</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div>
+                            <strong>✉️ Email liên hệ:</strong>
+                            <p>info@ionfujiwa.vn</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div>
+                            <strong>⏰ Thời gian làm việc:</strong>
+                            <p>Thứ 2 - Thứ 7: 8:00 - 17:00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã gửi liên hệ!');">
+                    <div class="form-group">
+                        <input type="text" placeholder="Họ và tên của bạn" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Địa chỉ Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Số điện thoại" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="4" placeholder="Nội dung bạn cần tư vấn về sản phẩm..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Gửi thông tin liên hệ</button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Fujiwa Vietnam. Thiết kế trang giới thiệu sản phẩm chuẩn Responsive.</p>
+    </footer>
+
+</body>
+</html>
